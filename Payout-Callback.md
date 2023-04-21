@@ -33,25 +33,26 @@
 | utr          | string | UTR callback certificate |
 | sign         | string | Signature |
 
-##### Note
-**HTTP Response status code must be 200**
+##### Note 
 
-**Return lowercase success upon receiving the callback message**
+**HTTP response status code must be 200**
+
+**Return lowercase success upon receiving callback information**
 
 **Failed callbacks will send corresponding information to Telegram group**
 
 **Remember to follow the specifications, otherwise there will be a large number of alarm messages in the Telegram group**
 
-If the response is not success or code is not equal to 200, the callback will try up to nine times (including the first time, a total of ten callbacks).
-The interval time is as follows:
-First attempt: push immediately after success;
-Second attempt: try after 15 seconds
-Third attempt: try after 30 seconds
-Fourth attempt: try after 3 minutes
-Fifth attempt: try after 10 minutes
-Sixth attempt: try after 20 minutes
-Seventh attempt: try again in one hour
-Eighth attempt: try again in three hours.
-Ninth Attempt : Try again in six hours.
+If the response is not success or the code is not 200, up to nine attempts will be made for callbacks (including the first time, a total of ten callbacks).
+The interval times are as follows:
+1. push immediately after successful;
+1. try after 15 seconds
+1. try after 30 seconds
+1. try after three minutes
+1. try again after ten minutes
+1. try again after twenty minutes
+1. try again after one hour
+1. try again after three hours
+1. try again after six hours
 
 After all attempts fail, no more pushes will be made.
