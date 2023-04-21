@@ -42,15 +42,15 @@ Due to the unique nature of the banking system in India, there is a possibility 
 
 ##### Response Parameter Description 
 
-|Parameter Name | Type |
-|--|--|--|
-order_number|string |
-status|string |
-merchantid|string |
-out_trade_no|string |
-total_fee|string |
-poundage|string |
-account_fee|string |
-fail_info|string |
-utr|string |
-sign|string |
+|Parameter Name | Type | Description|
+| :------------ |--|--|
+| order_number  | string | System order number |
+| status        | string | Status (In transaction: payout_ing, Transaction successful: payout_success, Transaction failed: payout_fail) |
+| merchantid    | string | Merchant ID |
+| out_trade_no  | string | Merchant order number |
+| total_fee     | string | Transaction amount |
+| poundage      | string | Transaction fee |
+| account_fee   | string | Amount credited |
+| fail_info     | string | Failure information |
+| utr           | string | UTR payment voucher |
+| sign          | string | Signature |
