@@ -1,18 +1,14 @@
-##### The general steps for generating a signature are as follows:
+The general steps for generating a signature are as follows:
 
-- Step 1: Consider all the data sent or received as a set M. Sort the non-empty parameter values in set M according to their ASCII code in ascending order (lexicographically), and concatenate them into a string called stringA using URL key-value pair format (i.e., key1=value1&key2=value2…).
-```
-  Please note the following important rules:
-  ◆ Remove spaces on both sides of parameters;
-  ◆ Sort parameter names in lexicographic order of ASCII codes;
-  ◆ Do not include empty parameter values when signing;
-  ◆ Distinguish between uppercase and lowercase letters in parameter names;
-  ◆ When verifying signatures, do not include the sign parameter transmitted during API calls or active notifications. Instead, verify the generated signature against this sign value.
-  ◆ Additional fields may be added to interfaces. Therefore, support for additional extended fields must be provided when verifying signatures.
-```
-- Step 2: Append key to stringA (i.e., stringA&key=value) to obtain a new string called stringSignTemp. Then perform an MD5 operation on this new string and convert all characters of the resulting hash value to lowercase letters. This will give you your final signature value called signValue.
-
-
+1. Sort all non-empty parameter values in the data set M that is sent or received according to the ASCII code of the parameter name from small to large (in lexicographic order), and concatenate them into a string called stringA using URL key-value pair format (i.e., key1=value1&key2=value2…).
+   - Pay special attention to the following important rules:
+     - Remove spaces on both sides of parameters;
+     - Sort parameter names in ASCII code from small to large (in lexicographic order);
+     - If the value of a parameter is empty, it will not participate in signature generation;
+     - Parameter names are case-sensitive;
+     - When verifying signatures returned by API calls or actively notifying, do not include the sign parameter transmitted in signature generation, and verify generated signatures with this sign value.
+     - The interface may add fields, and when verifying signatures, support must be provided for additional extended fields.
+2. Concatenate key at the end of stringA (i.e., stringA&key=value) to obtain a new string called stringSignTemp. Then perform an MD5 operation on this new string and convert all characters obtained into lowercase letters. This results in signValue.
 
 #### PHP DEMO
 ```php
