@@ -174,3 +174,46 @@ func main() {
     fmt.Println(sign)
 }
 ```
+
+#### NODEJS DEMO
+```nodejs
+const crypto = require('crypto');
+
+function generateSign(params, key) {
+    // 第一步，将参数按照字典序排序
+    const keys = Object.keys(params).sort();
+
+    // 第二步，拼接参数
+    let stringA = '';
+    for (const key of keys) {
+        const value = params[key];
+        if (value !== '' && value !== null) {
+            stringA += `${key}=${value}&`;
+        }
+    }
+    stringA += `key=${key}`;
+
+    // 第三步，计算签名
+    const md5 = crypto.createHash('md5');
+    md5.update(stringA, 'utf8');
+    const signValue = md5.digest('hex').toUpperCase();
+    return signValue;
+}
+
+// 示例参数
+const params = {
+    order_number: '123456789',
+    status: 'payout_success',
+    merchantid: 'M123456',
+    out_trade_no: '202201010001',
+    total_fee: '100.00',
+    poundage: '2.00',
+    account_fee: '98.00'
+};
+const key = '1234567890';
+
+// 生成签名
+const sign = generateSign(params, key);
+
+console.log(sign);
+```
