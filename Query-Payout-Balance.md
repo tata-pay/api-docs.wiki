@@ -31,4 +31,4 @@
 |balance       | string| Balance  |
 
 #### Note
-- Balance inquiry frequency is once per second, returning an error message if exceeded.
+- Balance inquiry frequency is once per minute, returning an error message if exceeded.
