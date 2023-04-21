@@ -176,7 +176,7 @@ func main() {
 ```
 
 #### NODEJS DEMO
-```nodejs
+```js
 const crypto = require('crypto');
 
 function generateSign(params, key) {
