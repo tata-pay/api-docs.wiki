@@ -11,3 +11,166 @@
   ◆ Additional fields may be added to interfaces. Therefore, support for additional extended fields must be provided when verifying signatures.
 ```
 - Step 2: Append key to stringA (i.e., stringA&key=value) to obtain a new string called stringSignTemp. Then perform an MD5 operation on this new string and convert all characters of the resulting hash value to lowercase letters. This will give you your final signature value called signValue.
+
+
+
+#### PHP DEMO
+```php
+<?php
+function generateSign($params, $key) {
+    // 第一步，将参数按照字典序排序
+    ksort($params);
+
+    // 第二步，拼接参数
+    $stringA = '';
+    foreach ($params as $key => $value) {
+        if ($value !== '' && $value !== null) {
+            $stringA .= $key . '=' . $value . '&';
+        }
+    }
+    $stringA .= 'key=' . $key;
+
+    // 第三步，计算签名
+    $signValue = strtoupper(md5($stringA));
+
+    return $signValue;
+}
+
+// 示例参数
+$params = array(
+    'order_number' => '123456789',
+    'status' => 'payout_success',
+    'merchantid' => 'M123456',
+    'out_trade_no' => '202201010001',
+    'total_fee' => '100.00',
+    'poundage' => '2.00',
+    'account_fee' => '98.00'
+);
+$key = '1234567890';
+
+// 生成签名
+$sign = generateSign($params, $key);
+
+echo $sign;
+?>
+```
+
+#### GO DEMO
+```go
+package main
+
+import (
+    "crypto/md5"
+    "encoding/hex"
+    "fmt"
+    "sort"
+    "strings"
+)
+
+func generateSign(params map[string]string, key string) string {
+    // 第一步，将参数按照字典序排序
+    keys := make([]string, 0, len(params))
+    for k := range params {
+        keys = append(keys, k)
+    }
+    sort.Strings(keys)
+
+    // 第二步，拼接参数
+    var stringA strings.Builder
+    for _, k := range keys {
+        if params[k] != "" {
+            stringA.WriteString(k)
+            stringA.WriteString("=")
+            stringA.WriteString(params[k])
+            stringA.WriteString("&")
+        }
+    }
+    stringA.WriteString("key=")
+    stringA.WriteString(key)
+
+    // 第三步，计算签名
+    h := md5.New()
+    h.Write([]byte(stringA.String()))
+    signValue := hex.EncodeToString(h.Sum(nil))
+    return strings.ToUpper(signValue)
+}
+
+func main() {
+    // 示例参数
+    params := map[string]string{
+        "order_number": "123456789",
+        "status": "payout_success",
+        "merchantid": "M123456",
+        "out_trade_no": "202201010001",
+        "total_fee": "100.00",
+        "poundage": "2.00",
+        "account_fee": "98.00",
+    }
+    key := "1234567890"
+
+    // 生成签名
+    sign := generateSign(params, key)
+
+    fmt.Println(sign)
+}
+```
+
+#### JAVA DEMO
+```java
+package main
+
+import (
+    "crypto/md5"
+    "encoding/hex"
+    "fmt"
+    "sort"
+    "strings"
+)
+
+func generateSign(params map[string]string, key string) string {
+    // 第一步，将参数按照字典序排序
+    keys := make([]string, 0, len(params))
+    for k := range params {
+        keys = append(keys, k)
+    }
+    sort.Strings(keys)
+
+    // 第二步，拼接参数
+    var stringA strings.Builder
+    for _, k := range keys {
+        if params[k] != "" {
+            stringA.WriteString(k)
+            stringA.WriteString("=")
+            stringA.WriteString(params[k])
+            stringA.WriteString("&")
+        }
+    }
+    stringA.WriteString("key=")
+    stringA.WriteString(key)
+
+    // 第三步，计算签名
+    h := md5.New()
+    h.Write([]byte(stringA.String()))
+    signValue := hex.EncodeToString(h.Sum(nil))
+    return strings.ToUpper(signValue)
+}
+
+func main() {
+    // 示例参数
+    params := map[string]string{
+        "order_number": "123456789",
+        "status": "payout_success",
+        "merchantid": "M123456",
+        "out_trade_no": "202201010001",
+        "total_fee": "100.00",
+        "poundage": "2.00",
+        "account_fee": "98.00",
+    }
+    key := "1234567890"
+
+    // 生成签名
+    sign := generateSign(params, key)
+
+    fmt.Println(sign)
+}
+```
