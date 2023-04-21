@@ -35,12 +35,12 @@ sign         	 |Yes       |string  |Signature|
 
 ```
 {
-    "code" : 0,
-    "message" : "success",
-    "data": {
-        "url": "https://api.xxx.com/payin/payment?code=xxx",
-        "real_fee": "100.00" // Actual payment amount
-    },
-    "errno": 0
+  "code": 200,
+  "data": {
+    "order_number": "1l6PP7vGO6yV",
+    "real_fee": "100.0000",
+    "url": "https://tata.in/paying/1l6PP7vGO6yV/payment"
+  },
+  "message": "successful"
 }
 ```
