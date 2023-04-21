@@ -18,12 +18,12 @@
 ``` 
 {
     "code": 200,
-    "message": "Request Successful",
+    "message": "Successful",
     "data": {
         "status": "payin_ing",
-        "merchantid": "merchantid",
+        "merchantid": "NJ5e4oOj42Bq",
         "order_number": "1l6PP7vGO6yV",
-        "out_trade_no": "test1608204024",
+        "out_trade_no": "000001",
         "total_fee": "10.00",
         "poundage": "2.20",
         "account_fee":7.80 ",
