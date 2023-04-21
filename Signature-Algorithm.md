@@ -17,10 +17,10 @@ The general steps for generating a signature are as follows:
 ```php
 <?php
 function generateSign($params, $key) {
-    // 第一步，将参数按照字典序排序
+    // Step 1, sort the parameters in alphabetical order.
     ksort($params);
 
-    // 第二步，拼接参数
+    // Step 2, concatenate parameters.
     $stringA = '';
     foreach ($params as $key => $value) {
         if ($value !== '' && $value !== null) {
@@ -29,13 +29,13 @@ function generateSign($params, $key) {
     }
     $stringA .= 'key=' . $key;
 
-    // 第三步，计算签名
+    // Finally, calculate the signature.
     $signValue = strtoupper(md5($stringA));
 
     return $signValue;
 }
 
-// 示例参数
+// example
 $params = array(
     'order_number' => '123456789',
     'status' => 'payout_success',
@@ -47,7 +47,7 @@ $params = array(
 );
 $key = '1234567890';
 
-// 生成签名
+// Generate Sign
 $sign = generateSign($params, $key);
 
 echo $sign;
@@ -67,14 +67,14 @@ import (
 )
 
 func generateSign(params map[string]string, key string) string {
-    // 第一步，将参数按照字典序排序
+    // Step 1, sort the parameters in alphabetical order.
     keys := make([]string, 0, len(params))
     for k := range params {
         keys = append(keys, k)
     }
     sort.Strings(keys)
 
-    // 第二步，拼接参数
+    // Step 2, concatenate parameters.
     var stringA strings.Builder
     for _, k := range keys {
         if params[k] != "" {
@@ -87,7 +87,7 @@ func generateSign(params map[string]string, key string) string {
     stringA.WriteString("key=")
     stringA.WriteString(key)
 
-    // 第三步，计算签名
+    // Finally, calculate the signature.
     h := md5.New()
     h.Write([]byte(stringA.String()))
     signValue := hex.EncodeToString(h.Sum(nil))
@@ -95,7 +95,7 @@ func generateSign(params map[string]string, key string) string {
 }
 
 func main() {
-    // 示例参数
+    // example
     params := map[string]string{
         "order_number": "123456789",
         "status": "payout_success",
@@ -107,7 +107,7 @@ func main() {
     }
     key := "1234567890"
 
-    // 生成签名
+    // Generate Sign
     sign := generateSign(params, key)
 
     fmt.Println(sign)
@@ -127,14 +127,14 @@ import (
 )
 
 func generateSign(params map[string]string, key string) string {
-    // 第一步，将参数按照字典序排序
+     // Step 1, sort the parameters in alphabetical order.
     keys := make([]string, 0, len(params))
     for k := range params {
         keys = append(keys, k)
     }
     sort.Strings(keys)
 
-    // 第二步，拼接参数
+    // Step 2, concatenate parameters.
     var stringA strings.Builder
     for _, k := range keys {
         if params[k] != "" {
@@ -147,7 +147,7 @@ func generateSign(params map[string]string, key string) string {
     stringA.WriteString("key=")
     stringA.WriteString(key)
 
-    // 第三步，计算签名
+    // Finally, calculate the signature.
     h := md5.New()
     h.Write([]byte(stringA.String()))
     signValue := hex.EncodeToString(h.Sum(nil))
@@ -155,7 +155,7 @@ func generateSign(params map[string]string, key string) string {
 }
 
 func main() {
-    // 示例参数
+    // example
     params := map[string]string{
         "order_number": "123456789",
         "status": "payout_success",
@@ -167,7 +167,7 @@ func main() {
     }
     key := "1234567890"
 
-    // 生成签名
+    // Generate Sign
     sign := generateSign(params, key)
 
     fmt.Println(sign)
@@ -179,10 +179,10 @@ func main() {
 const crypto = require('crypto');
 
 function generateSign(params, key) {
-    // 第一步，将参数按照字典序排序
+     // Step 1, sort the parameters in alphabetical order.
     const keys = Object.keys(params).sort();
 
-    // 第二步，拼接参数
+    // Step 2, concatenate parameters.
     let stringA = '';
     for (const key of keys) {
         const value = params[key];
@@ -192,14 +192,14 @@ function generateSign(params, key) {
     }
     stringA += `key=${key}`;
 
-    // 第三步，计算签名
+    // Finally, calculate the signature.
     const md5 = crypto.createHash('md5');
     md5.update(stringA, 'utf8');
     const signValue = md5.digest('hex').toUpperCase();
     return signValue;
 }
 
-// 示例参数
+// example
 const params = {
     order_number: '123456789',
     status: 'payout_success',
@@ -211,7 +211,7 @@ const params = {
 };
 const key = '1234567890';
 
-// 生成签名
+// Generate Sign
 const sign = generateSign(params, key);
 
 console.log(sign);
@@ -229,7 +229,7 @@ class Program
 {
     static void Main(string[] args)
     {
-        // 示例参数
+        // example
         var parameters = new Dictionary<string, string>
         {
             { "order_number", "123456789" },
@@ -242,7 +242,7 @@ class Program
         };
         var key = "1234567890";
 
-        // 生成签名
+        // Generate Sign
         var sign = GenerateSign(parameters, key);
 
         Console.WriteLine(sign);
@@ -250,10 +250,10 @@ class Program
 
     static string GenerateSign(Dictionary<string, string> parameters, string key)
     {
-        // 第一步，将参数按照字典序排序
+         // Step 1, sort the parameters in alphabetical order.
         var sortedKeys = parameters.Keys.OrderBy(k => k);
 
-        // 第二步，拼接参数
+        // Step 2, concatenate parameters.
         var stringA = new StringBuilder();
         foreach (var key in sortedKeys)
         {
@@ -265,7 +265,7 @@ class Program
         }
         stringA.Append("key=").Append(key);
 
-        // 第三步，计算签名
+        // Generate Sign
         using (var md5 = MD5.Create())
         {
             var bytes = md5.ComputeHash(Encoding.UTF8.GetBytes(stringA.ToString()));
