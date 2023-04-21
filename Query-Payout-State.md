@@ -14,7 +14,10 @@
 |sign         |Yes  |string |Signature|
 
 #### ⚠️⚠️⚠️⚠️⚠️ warning ⚠️⚠️⚠️⚠️⚠️
+The query result is not the basis for business results. All results are based on callback results.
+
 Due to the unique nature of the banking system in India, there is a possibility that payment orders may experience a callback notification indicating successful payment, followed by another callback indicating payment failure. In such cases, the platform will refund the amount back to the merchant's payment account balance. Merchants are advised to prepare for this scenario and any resulting financial disputes arising from such issues will not be the responsibility of the platform.
+#### ⚠️⚠️⚠️⚠️⚠️ warning ⚠️⚠️⚠️⚠️⚠️
 
 ##### Response Example 
 
