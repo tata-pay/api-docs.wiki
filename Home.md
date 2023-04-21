@@ -1,4 +1,9 @@
 [Signature Algorithm](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm)
+- [PHP DEMO](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm#php-demo)
+- [GO DEMO](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm#go-demo)
+- [JAVA DEMO](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm#java-demo)
+- [NODEJS DEMO](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm#nodejs-demo)
+- [C# DEMO](https://github.com/tata-pay/api-docs/wiki/Signature-Algorithm#c-demo)
 
 [Create Paying Order](https://github.com/tata-pay/api-docs/wiki/Create-Paying-Order)
 
