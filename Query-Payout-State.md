@@ -13,9 +13,6 @@
 |timestamp    |Yes  |string |Timestamp|
 |sign         |Yes  |string |Signature|
 
-##### Tips
-- Due to third-party and other reasons, the order status may change. Please take the asynchronous callback as the final result of the order status. Otherwise, we will not be responsible for any problems.
-
 #### ⚠️⚠️⚠️⚠️⚠️ warning ⚠️⚠️⚠️⚠️⚠️
 Due to the unique nature of the banking system in India, there is a possibility that payment orders may experience a callback notification indicating successful payment, followed by another callback indicating payment failure. In such cases, the platform will refund the amount back to the merchant's payment account balance. Merchants are advised to prepare for this scenario and any resulting financial disputes arising from such issues will not be the responsibility of the platform.
 
