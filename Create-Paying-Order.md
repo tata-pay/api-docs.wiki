@@ -28,19 +28,32 @@ customer_mobile  |No        |string  |Customer mobile number|
 customer_email   |No        |string  |Customer email address|
 sign         	 |Yes       |string  |Signature|
 
-#### Remarks 
-- The payment successful jump address is bound to the technology and merchant ID.
+##### Successful Response Example 
 
-#### Return JSON Format 
-
-```
+``` 
 {
   "code": 200,
   "data": {
     "order_number": "1l6PP7vGO6yV",
     "real_fee": "100.0000",
-    "url": "https://tata.in/paying/1l6PP7vGO6yV/payment"
+    "url": "https://www.google.co.in"
   },
   "message": "successful"
 }
 ```
+#### Failed Response Example
+
+```````
+{
+  "code": 400,
+  "data": {},
+  "message": "The selected reply type is invalid."
+}
+```````
+
+##### Return Parameter Explanation 
+| Parameter Name | Type   | Description |
+| :------------- | :----- | ----------- |
+| code 	         | String | Request status code. Value of '200' indicates success and value not '200' indicates failure. |
+| message 	 | String | Message. |
+| data           | Object | ```{"code":200,"message":"successful","data":{"url":"https://tata.com/paying/NJ5e4oOj42Bq/payment","real_fee":"100.0000","order_number":"1l6PP7vGO6yV"}}```|
