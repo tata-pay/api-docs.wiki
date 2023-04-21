@@ -32,20 +32,23 @@ Method: POST application/x-www-form-urlencoded
 ##### Note 
 
 **HTTP response status code must be 200**
+
 **Return lowercase success upon receiving callback information**
+
 **Failed callbacks will send corresponding information to Telegram group**
+
 **Remember to follow the specifications, otherwise there will be a large number of alarm messages in the Telegram group**
 
 If the response is not success or the code is not 200, up to nine attempts will be made for callbacks (including the first time, a total of ten callbacks).
 The interval times are as follows:
-First attempt: push immediately after successful;
-Second attempt: try after 15 seconds
-Third attempt: try after 30 seconds
-Fourth attempt: try after three minutes
-Fifth attempt：try again after ten minutes
-Sixth attempt：try again after twenty minutes
-Seventh attempt：try again after one hour
-Eighth attempt：try again after three hours
-Ninth attempt：try again after six hours
+1. push immediately after successful;
+1. try after 15 seconds
+1. try after 30 seconds
+1. try after three minutes
+1. try again after ten minutes
+1. try again after twenty minutes
+1. try again after one hour
+1. try again after three hours
+1. try again after six hours
 
 After all attempts fail, no more pushes will be made.
