@@ -31,8 +31,7 @@
   "code": 200,
   "data": {
     "order_number": "1l6PP7vGO6yV",
-    "real_fee": "100.0000",
-    "url": "https://www.google.co.in"
+    "state": "payout_ing",
   },
   "message": "successful"
 }
@@ -42,8 +41,12 @@
 ```````
 {
   "code": 400,
-  "data": {},
-  "message": "The selected reply type is invalid."
+  "data": {
+    "state": "payout_fail",
+    "order_number": "1l6PP7vGO6yV",
+    "message" => "bank reject"
+  },
+  "message": "error."
 }
 ```````
 
@@ -52,4 +55,4 @@
 | :------------- | :----- | ----------- |
 | code 	         | String | Request status code. Value of '200' indicates success and value not '200' indicates failure. |
 | message 	 | String | Message. |
-| data           | Object | ```{"code":200,"message":"successful","data":{"url":"https://tata.com/payout/NJ5e4oOj42Bq/payment","real_fee":"100.0000","order_number":"1l6PP7vGO6yV"}}```|
+| data           | Object | ```{"code":200,"message":"successful","data":{"state":"payout_ing","order_number":"1l6PP7vGO6yV"}}```|
