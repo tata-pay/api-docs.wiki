@@ -40,13 +40,13 @@
 
 ```````
 {
-  "code": 400,
+  "code": 200,
   "data": {
     "state": "payout_fail",
     "order_number": "1l6PP7vGO6yV",
     "message" => "bank reject"
   },
-  "message": "error."
+  "message": "successful."
 }
 ```````
 
