@@ -13,7 +13,7 @@
 
 [Query Payout Balance](https://github.com/tata-pay/api-docs/wiki/Query-Payout-Balance)
 
-[Create Payout Order For IMPS](https://github.com/tata-pay/api-docs/wiki/Create-Paying-Order-For-IMPS)
+[Create Payout Order For IMPS](https://github.com/tata-pay/api-docs/wiki/Create-Payout-Order-For-IMPS)
 
 [Create Payout Order For UPI](https://github.com/tata-pay/api-docs/wiki/Create-Paying-Order-For-UPI)
 
