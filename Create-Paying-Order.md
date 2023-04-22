@@ -1,13 +1,6 @@
 ##### Request URL
 - `/paying/create`
 
-##### Note
-Channels launched by UPI require app products to be redirected to an external browser for opening. The following protocols need to be opened for internal redirection:
-- PhonePe://
-- paytmmp://
-- gpay://
-- upi://
-
 ##### Request Method
 - POST form submission, page redirection (app uses GET method for direct external link redirection)
 
