@@ -17,6 +17,7 @@
 | customer_name	 | No       | string | Customer name (must be in English and without spaces) |
 | customer_mobile| No       | string | Customer mobile number |
 | customer_email | No       | string | Customer email address |
+| return_url     | No       | string | After the user has successfully paid, they will be redirected to this page |
 | sign         	 | Yes      | string | Signature |
 
 ##### Successful Response Example
