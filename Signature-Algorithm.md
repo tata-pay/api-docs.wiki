@@ -16,7 +16,7 @@ The general steps for generating a signature are as follows:
 #### PHP DEMO
 ```php
 <?php
-function generateSign($params, $key) {
+function generateSign($params, $secretKey) {
     // Step 1, sort the parameters in alphabetical order.
     ksort($params);
 
@@ -27,7 +27,7 @@ function generateSign($params, $key) {
             $stringA .= $key . '=' . $value . '&';
         }
     }
-    $stringA .= 'key=' . $key;
+    $stringA .= 'key=' . $secretKey;
 
     // Finally, calculate the signature.
     $signValue = strtoupper(md5($stringA));
@@ -66,7 +66,7 @@ import (
     "strings"
 )
 
-func generateSign(params map[string]string, key string) string {
+func generateSign(params map[string]string, secretKey string) string {
     // Step 1, sort the parameters in alphabetical order.
     keys := make([]string, 0, len(params))
     for k := range params {
@@ -85,7 +85,7 @@ func generateSign(params map[string]string, key string) string {
         }
     }
     stringA.WriteString("key=")
-    stringA.WriteString(key)
+    stringA.WriteString(secretKey)
 
     // Finally, calculate the signature.
     h := md5.New()
@@ -126,7 +126,7 @@ import (
     "strings"
 )
 
-func generateSign(params map[string]string, key string) string {
+func generateSign(params map[string]string, secretKey string) string {
      // Step 1, sort the parameters in alphabetical order.
     keys := make([]string, 0, len(params))
     for k := range params {
@@ -145,7 +145,7 @@ func generateSign(params map[string]string, key string) string {
         }
     }
     stringA.WriteString("key=")
-    stringA.WriteString(key)
+    stringA.WriteString(secretKey)
 
     // Finally, calculate the signature.
     h := md5.New()
@@ -178,7 +178,7 @@ func main() {
 ```js
 const crypto = require('crypto');
 
-function generateSign(params, key) {
+function generateSign(params, secretKey) {
      // Step 1, sort the parameters in alphabetical order.
     const keys = Object.keys(params).sort();
 
@@ -190,7 +190,7 @@ function generateSign(params, key) {
             stringA += `${key}=${value}&`;
         }
     }
-    stringA += `key=${key}`;
+    stringA += `key=${secretKey}`;
 
     // Finally, calculate the signature.
     const md5 = crypto.createHash('md5');
@@ -248,7 +248,7 @@ class Program
         Console.WriteLine(sign);
     }
 
-    static string GenerateSign(Dictionary<string, string> parameters, string key)
+    static string GenerateSign(Dictionary<string, string> parameters, string secretKey)
     {
          // Step 1, sort the parameters in alphabetical order.
         var sortedKeys = parameters.Keys.OrderBy(k => k);
@@ -263,7 +263,7 @@ class Program
                 stringA.Append(key).Append("=").Append(value).Append("&");
             }
         }
-        stringA.Append("key=").Append(key);
+        stringA.Append("key=").Append(secretKey);
 
         // Generate Sign
         using (var md5 = MD5.Create())
