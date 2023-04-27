@@ -30,7 +30,7 @@ function generateSign($params, $secretKey) {
     $stringA .= 'key=' . $secretKey;
 
     // Finally, calculate the signature.
-    $signValue = strtoupper(md5($stringA));
+    $signValue = strtolower(md5($stringA));
 
     return $signValue;
 }
@@ -52,6 +52,70 @@ $sign = generateSign($params, $key);
 
 echo $sign;
 ?>
+```
+
+#### JAVA DEMO
+```java
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.*;
+
+public class SignatureGenerator {
+    public static void main(String[] args) {
+        // Step 1: Sort all non-empty parameter values in alphabetical order
+        Map<String, String> params = new HashMap<>();
+        params.put("order_number", "123456789");
+        params.put("status", "payout_success");
+        params.put("merchantid", "M123456");
+        params.put("out_trade_no", "202201010001");
+        params.put("total_fee", "100.00");
+        params.put("poundage", "2.00");
+        params.put("account_fee", "98.00");
+        String secretKey = "1234567890";
+        String stringA = sortParams(params);
+
+        // Step 2: Concatenate parameters
+        String stringSignTemp = stringA + "&key=" + secretKey;
+
+        // Step 3: Calculate the signature
+        String signValue = md5(stringSignTemp).toLowerCase();
+
+        System.out.println("Signature: " + signValue);
+    }
+
+    private static String sortParams(Map<String, String> params) {
+        // Sort parameter names in alphabetical order
+        List<String> keys = new ArrayList<>(params.keySet());
+        Collections.sort(keys);
+
+        // Concatenate non-empty parameter values into a string
+        StringBuilder sb = new StringBuilder();
+        for (String key : keys) {
+            String value = params.get(key);
+            if (value != null && !value.isEmpty()) {
+                sb.append(key).append("=").append(value).append("&");
+            }
+        }
+        if (sb.length() > 0) {
+            sb.deleteCharAt(sb.length() - 1);
+        }
+        return sb.toString();
+    }
+
+    private static String md5(String str) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("MD5");
+            byte[] bytes = md.digest(str.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : bytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
 ```
 
 #### GO DEMO
@@ -91,67 +155,7 @@ func generateSign(params map[string]string, secretKey string) string {
     h := md5.New()
     h.Write([]byte(stringA.String()))
     signValue := hex.EncodeToString(h.Sum(nil))
-    return strings.ToUpper(signValue)
-}
-
-func main() {
-    // example
-    params := map[string]string{
-        "order_number": "123456789",
-        "status": "payout_success",
-        "merchantid": "M123456",
-        "out_trade_no": "202201010001",
-        "total_fee": "100.00",
-        "poundage": "2.00",
-        "account_fee": "98.00",
-    }
-    key := "1234567890"
-
-    // Generate Sign
-    sign := generateSign(params, key)
-
-    fmt.Println(sign)
-}
-```
-
-#### JAVA DEMO
-```java
-package main
-
-import (
-    "crypto/md5"
-    "encoding/hex"
-    "fmt"
-    "sort"
-    "strings"
-)
-
-func generateSign(params map[string]string, secretKey string) string {
-     // Step 1, sort the parameters in alphabetical order.
-    keys := make([]string, 0, len(params))
-    for k := range params {
-        keys = append(keys, k)
-    }
-    sort.Strings(keys)
-
-    // Step 2, concatenate parameters.
-    var stringA strings.Builder
-    for _, k := range keys {
-        if params[k] != "" {
-            stringA.WriteString(k)
-            stringA.WriteString("=")
-            stringA.WriteString(params[k])
-            stringA.WriteString("&")
-        }
-    }
-    stringA.WriteString("key=")
-    stringA.WriteString(secretKey)
-
-    // Finally, calculate the signature.
-    h := md5.New()
-    h.Write([]byte(stringA.String()))
-    signValue := hex.EncodeToString(h.Sum(nil))
-    return strings.ToUpper(signValue)
+    return strings.ToLower(signValue)
 }
 
 func main() {
@@ -195,7 +199,7 @@ function generateSign(params, secretKey) {
     // Finally, calculate the signature.
     const md5 = crypto.createHash('md5');
     md5.update(stringA, 'utf8');
-    const signValue = md5.digest('hex').toUpperCase();
+    const signValue = md5.digest('hex').toLowerCase();
     return signValue;
 }
 
