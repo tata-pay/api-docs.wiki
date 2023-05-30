@@ -35,7 +35,7 @@
     "order_number": "ABCDEFG",
     "real_fee": "100.0000",
     "scheme": "upi://pay?am=100.00&pa=whereis@paytm&pn=PAYTM&tr=AAAAA",
-    "url": "https://m164690605157608.tata-pay.dev/paying/1l6PPq2We6yV/payment"
+    "url": "ttps://tata.com/paying/NJ5e4oOj42Bq/payment"
   },
   "message": "successful"
 }
