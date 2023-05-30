@@ -14,6 +14,7 @@
   "account_fee": "14.55",
   "fail_info":"no info", 
   "utr":"13024543254232", 
+  "is_reverse": "0",
   "sign":"dbb6a225dc08879821aadcfd7878fa2e"
 }
 ```
@@ -31,6 +32,7 @@
 | account_fee  | string | To account amount |
 | fail_info    | string | Failure information |
 | utr          | string | UTR callback certificate |
+| is_reverse   | string | reverse:1; unreverse:0 |
 | sign         | string | Signature |
 
 ##### Note 
