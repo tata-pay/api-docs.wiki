@@ -54,4 +54,5 @@ Due to the unique nature of the banking system in India, there is a possibility 
 | account_fee   | string | Amount credited |
 | fail_info     | string | Failure information |
 | utr           | string | UTR payment voucher |
+| is_reverse   | string | reverse:1; unreverse:0 |
 | sign          | string | Signature |
