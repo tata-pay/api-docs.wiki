@@ -34,7 +34,8 @@ Due to the unique nature of the banking system in India, there is a possibility 
         "poundage": "2.45",
         "account_fee": “14.55”,
 	"fail_info":"no info"
-	"utr":"130434343343"
+	"utr":"130434343343",
+        "is_reverse": 0,
         “sign”:“dbb6a225dc08879821aadcfd7878fa2e”
     }
 }
