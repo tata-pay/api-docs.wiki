@@ -28,17 +28,13 @@
   "data": {
     "deeplink_params": {
       "am": "100.00",
-      "mcc": "4816",
-      "mtid": "738193",
-      "pa": "0512200A0233488.mab@pnb",
-      "pn": "GORORE INTERNATIONAL",
-      "tid": "738193",
-      "tn": "738193",
-      "tr": "738193"
+      "pa": "whereis@paytm",
+      "pn": "PAYTM",
+      "tr": "AAAAA"
     },
-    "order_number": "S230530144901334715862230476487",
+    "order_number": "ABCDEFG",
     "real_fee": "100.0000",
-    "scheme": "upi://pay?am=100.00&pa=0512200A0233488.mab@pnb&pn=GORORE INTERNATIONAL&tn=738193&tr=738193&tid=738193&mtid=738193&mcc=4816",
+    "scheme": "upi://pay?am=100.00&pa=whereis@paytm&pn=PAYTM&tr=AAAAA",
     "url": "https://m164690605157608.tata-pay.dev/paying/1l6PPq2We6yV/payment"
   },
   "message": "successful"
