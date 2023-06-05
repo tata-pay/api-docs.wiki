@@ -26,16 +26,10 @@
 {
   "code": 200,
   "data": {
-    "deeplink_params": {
-      "am": "100.00",
-      "pa": "whereis@paytm",
-      "pn": "PAYTM",
-      "tr": "AAAAA"
-    },
     "order_number": "ABCDEFG",
     "real_fee": "100.0000",
-    "scheme": "upi://pay?am=100.00&pa=whereis@paytm&pn=PAYTM&tr=AAAAA",
-    "url": "ttps://tata.com/paying/NJ5e4oOj42Bq/payment"
+    "url": "ttps://tata.com/paying/NJ5e4oOj42Bq/payment",
+    "expire_at": 1672890006
   },
   "message": "successful"
 }
@@ -55,4 +49,4 @@
 | :------------- | :----- | ----------- |
 | code 	         | String | Request status code. Value of '200' indicates success and value not '200' indicates failure. |
 | message 	 | String | Message. |
-| data           | Object | ```{"code":200,"message":"successful","data":{"url":"https://tata.com/paying/NJ5e4oOj42Bq/payment","real_fee":"100.0000","order_number":"1l6PP7vGO6yV"}}```|
+| data           | Object | ```{"code":200,"message":"successful","data":{"url":"https://tata.com/paying/NJ5e4oOj42Bq/payment","real_fee":"100.0000","order_number":"1l6PP7vGO6yV","expire_at":1672890006}}```|
