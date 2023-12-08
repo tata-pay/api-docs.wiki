@@ -11,6 +11,7 @@ Method: POST application/x-www-form-urlencoded
 	"total_fee" : "100.00",
 	"poundage" : "2.20",
 	"account_fee": "7.80",
+        "utr": "345678987654",
 	"sign": "1l6PP7vGO6yV"
   }
   
@@ -27,6 +28,7 @@ Method: POST application/x-www-form-urlencoded
 | total_fee   | string | Transaction amount (actual recharge amount for the user) |
 | poundage    | string | Transaction fee |
 | account_fee | string | Amount credited to account |
+| utr | string | UPI transaction refno |
 | sign        | string | Signature |
 
 ##### Note 
